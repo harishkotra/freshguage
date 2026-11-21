@@ -1,0 +1,86 @@
+# ---- hackathon workspace, not the product ----------------------------------
+# Internal planning + pitch material. Kept locally, never published.
+SPEC.md
+PLAN.md
+DECK.md
+ps/
+dist/
+*.zip
+
+# ---- build output / prebuilt binaries --------------------------------------
+# bin/ holds a 195 MB host binary and a 33 MB plugin. GitHub hard-rejects any
+# single file over 100 MB, so these can never be committed. Build them instead:
+# see SETUP.md ("Rebuilding from source").
+bin/
+*.so
+*.dylib
+*.test
+/plugin/freshness
+/plugin/freshness-host
+
+# ---- secrets --------------------------------------------------------------
+# .env holds TAVILY_API_KEY. .env.example is the committed template.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# ---- runtime state --------------------------------------------------------
+# Bifrost writes these next to the app dir; FreshGauge writes its ledger to db/.
+db/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+demo/config.db*
+demo/logs.db*
+demo/*.db
+logs/
+*.log
+
+# ---- generated bench output ----------------------------------------------
+# claims.csv is the template, verdicts.csv is produced by bench/run.py.
+bench/verdicts.csv
+bench/*.out
+
+# ---- python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ---- node -----------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ---- macOS / editors ------------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
+
+# Demo video: keep the generators and the narration script, not the render artifacts.
+video/.venv/
+video/frames/
+video/segs/
+video/vo/
+video/shot_*.png
+video/check_*.png
+video/report_*.png
+video/report_*.html
+video/report.png
+video/report.html
+video/audit.json
+video/audit_id.txt
+video/freshgauge-demo.mp4

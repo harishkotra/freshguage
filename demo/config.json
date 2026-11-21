@@ -1,0 +1,58 @@
+{
+  "auth_config": {
+    "is_enabled": false,
+    "disable_auth_on_inference": true
+  },
+  "providers": {
+    "openai": {
+      "keys": [
+        {
+          "name": "mock",
+          "value": "sk-mock-offline",
+          "models": [
+            "gpt-4o-mini"
+          ],
+          "weight": 1.0
+        }
+      ],
+      "network_config": {
+        "base_url": "http://127.0.0.1:18899"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "enabled": true,
+      "name": "freshness",
+      "path": "/Users/shk/geekroom-freshgauge/bin/freshness.so",
+      "config": {
+        "shadow_mode": true,
+        "tavily_api_key": "tvly-mock",
+        "tavily_base_url": "http://127.0.0.1:18898",
+        "db_path": "/Users/shk/geekroom-freshgauge/demo/ledger.db",
+        "workers": 2,
+        "max_claims_per_answer": 8,
+        "min_authority": 0.3,
+        "max_credits_per_audit": 20,
+        "product": "Acme",
+        "vendor_domain": "acme.com",
+        "response_mode": "correct",
+        "correction_max_age_hours": 24,
+        "max_corrections_per_answer": 3,
+        "grounding_mode": "brief"
+      }
+    }
+  ],
+  "setup_token": "freshgauge-demo-token",
+  "governance": {
+    "virtual_keys": [
+      {
+        "name": "demo",
+        "value": "sk-bf-freshgauge-demo",
+        "is_active": true,
+        "allow_all_providers": true,
+        "description": "local demo key"
+      }
+    ]
+  }
+}
