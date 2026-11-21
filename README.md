@@ -229,26 +229,3 @@ ok  github.com/harishkotra/freshgauge/score      # dated contradiction beats old
 ok  github.com/harishkotra/freshgauge/auditor    # end-to-end against a fake Tavily, leadership regressions
 ok  github.com/harishkotra/freshgauge/store      # ledger reuse: stance filter, age window, missing db dir
 ```
-
-## Not done
-
-- `bench/claims.csv` exists but is **unlabeled** — no precision/recall numbers are claimed anywhere in
-  this repo. The demo is evidence of behavior, not accuracy.
-- No upstream PR to Bifrost; the plugin builds against `core v1.15.2` unchanged.
-- No Docker/compose packaging; the reproducible path is `setup.sh` + `demo/demo.sh`, with prebuilt
-  binaries in `bin/` and Go 1.27.3 only needed for a rebuild.
-
-## Demo video
-
-`video/freshgauge-demo.mp4` — 82 seconds, 1920x1080, narrated. Regenerate it with:
-
-```bash
-uv venv video/.venv --python 3.12
-uv pip install --python video/.venv/bin/python edge-tts pillow
-video/.venv/bin/python video/narrate.py   # narration (edge-tts)
-video/.venv/bin/python video/make.py      # frames + report screenshots + mux
-```
-
-The report screenshots come from the plugin's own HTML report; the terminal frames are rendered
-from the same output `./demo/demo.sh` and `./demo/live.sh` print. Nothing in the video is mocked up
-by hand.
