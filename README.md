@@ -229,3 +229,15 @@ ok  github.com/harishkotra/freshgauge/score      # dated contradiction beats old
 ok  github.com/harishkotra/freshgauge/auditor    # end-to-end against a fake Tavily, leadership regressions
 ok  github.com/harishkotra/freshgauge/store      # ledger reuse: stance filter, age window, missing db dir
 ```
+
+## License
+
+MITNC-1.1: MIT-style terms plus a No Capture clause.
+
+Use, copy, modify, merge, publish, distribute and sell this freely, commercial use included.
+
+It is not OSI open source. A lab that trains on public knowledge and then restricts public
+research, or VIP-gates frontier models to a hand-picked few, is excluded from the license
+until that conduct has been cured publicly for 30 consecutive days.
+
+See [LICENSE](LICENSE) for the full text.
